@@ -25,7 +25,7 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={()}
+          onClick={() => {}}
         >
           add dice here
         </button>
