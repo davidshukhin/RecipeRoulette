@@ -59,15 +59,12 @@
 #center {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  padding: 40px 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 #next-steps {
@@ -181,4 +178,150 @@
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+.my-recipes-btn {
+  align-self: flex-end;
+  background-color: transparent;
+  color: #c084fc;
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.my-recipes-btn:hover {
+  background-color: rgba(192, 132, 252, 0.15);
+}
+
+.fridge {
+  background-color: #1e1e24;
+  border: 1px solid #303038;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 30px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.fridge h2 {
+  color: #f5f5f5;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.fridge p {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.fridge ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+}
+
+.fridge li {
+  background-color: #30243d;
+  color: #d8b4fe;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.fridge {
+  width: 500px;
+  max-width: 100%;
+  margin: 30px auto 0;
+}
+
+.ingredient-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ingredient-input input {
+  flex: 1;
+  min-width: 0;
+  background-color: #16171d;
+  color: #f5f5f5;
+  border: 1px solid #484850;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.ingredient-input button,
+.generate-btn {
+  background-color: #c084fc;
+  color: #16171d;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.recipe-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.dice-btn {
+  background-color: transparent;
+  color: #c084fc;
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.generate-btn:hover,
+.ingredient-input button:hover {
+  background-color: #d8b4fe;
+}
+
+.fridge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: #c084fc;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+.fridge li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 18px;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.remove-btn:hover {
+  color: #f87171;
 }
