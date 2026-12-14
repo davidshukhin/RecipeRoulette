@@ -46,6 +46,34 @@ app.post('/api/ingredients', async (req, res) => {
   res.json({ ingredients: doc.ingredients });
 });
 
+app.delete('/api/ingredients', async (req, res) => {
+  const sid = getSessionId(req, res);
+  const ingredient = req.body.ingredient;
+
+  if (typeof ingredient !== 'string' || !ingredient.trim()) {
+    return res.status(400).json({ error: 'ingredient required' });
+  }
+
+  await sessions.updateOne(
+    { sid },
+    { $pull: { ingredients: ingredient } }
+  );
+
+  const doc = await sessions.findOne({ sid });
+  res.json({ ingredients: doc?.ingredients ?? [] });
+});
+
+app.delete('/api/ingredients/clear', async (req, res) => {
+  const sid = getSessionId(req, res);
+
+  await sessions.updateOne(
+    { sid },
+    { $set: { ingredients: [] } }
+  );
+
+  res.json({ ingredients: [] });
+});
+
 app.get('/api/recipes', async (req, res) => {
   const sid = getSessionId(req, res);
   const doc = await sessions.findOne({ sid });
