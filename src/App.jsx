@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import MyRecipes from "./myRecipes.jsx";
+import "./myRecipes.css";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
@@ -13,6 +15,9 @@ function App() {
     fetch("/api/ingredients")
       .then((res) => res.json())
       .then((data) => setIngredients(data.ingredients));
+    fetch("/api/recipes")
+      .then((res) => res.json())
+      .then((data) => setRecipes(data.recipes));
   }, []);
 
   async function addIngredient(ingredient) {
@@ -23,6 +28,16 @@ function App() {
     });
     const data = await res.json();
     setIngredients(data.ingredients);
+  }
+
+  async function saveRecipe(recipe) {
+    const res = await fetch("/api/recipes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ recipe }),
+    });
+    const data = await res.json();
+    setRecipes(data.recipes);
   }
   return (
     <>
@@ -57,6 +72,10 @@ function App() {
             </button>
           </div>
         </div>
+
+        {recipes.length > 0 && (
+          <MyRecipes recipes={recipes} onSave={saveRecipe} />
+        )}
 
         <button
           type="button"

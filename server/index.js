@@ -46,6 +46,26 @@ app.post('/api/ingredients', async (req, res) => {
   res.json({ ingredients: doc.ingredients });
 });
 
+app.get('/api/recipes', async (req, res) => {
+  const sid = getSessionId(req, res);
+  const doc = await sessions.findOne({ sid });
+  res.json({ recipes: doc?.recipes ?? [] });
+});
+
+app.post('/api/recipes', async (req, res) => {
+  const sid = getSessionId(req, res);
+  const recipe = req.body.recipe;
+  if (!recipe || !recipe.idMeal) {
+    return res.status(400).json({ error: 'recipe with idMeal required' });
+  }
+  const doc = await sessions.findOne({ sid });
+  if (!doc?.recipes?.some((r) => r.idMeal === recipe.idMeal)) {
+    await sessions.updateOne({ sid }, { $push: { recipes: recipe } }, { upsert: true });
+  }
+  const updated = await sessions.findOne({ sid });
+  res.json({ recipes: updated.recipes });
+});
+
 app.listen(PORT, () => {
   console.log(`API server listening on http://localhost:${PORT}`);
 });
