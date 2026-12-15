@@ -249,25 +249,24 @@ function App() {
                 </li>
               ))}
             </ul>
-            <div className="ingredient-input">
+            <form
+              className="ingredient-input"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (newIngredient.trim()) {
+                  addIngredient(newIngredient.trim());
+                  setNewIngredient("");
+                }
+              }}
+            >
               <input
                 type="text"
                 value={newIngredient}
                 onChange={(e) => setNewIngredient(e.target.value)}
                 placeholder="Add ingredients"
               />
-              <button
-                type="button"
-                onClick={() => {
-                  if (newIngredient.trim()) {
-                    addIngredient(newIngredient.trim());
-                    setNewIngredient("");
-                  }
-                }}
-              >
-                Add
-              </button>
-            </div>
+              <button type="submit">Add</button>
+            </form>
           </div>
         </div>
         <div className="recipe-actions">
