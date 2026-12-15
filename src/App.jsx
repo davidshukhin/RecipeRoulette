@@ -203,6 +203,11 @@ function App() {
           Back to {page === "recipes" ? "My Recipes" : "Home"}
         </button>
         <h2>{recipe.strMeal}</h2>
+        <img
+          className="recipe-image"
+          src={recipe.strMealThumb}
+          alt={recipe.strMeal}
+        />
         <button type="button" disabled={saved || recipeBusy} onClick={() => saveRecipe(recipe)}>
           {saved ? "Saved" : "Save Recipe"}
         </button>
