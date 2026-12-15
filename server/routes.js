@@ -77,4 +77,21 @@ router.post('/recipes', async (req, res) => {
   res.json({ recipes: updated.recipes });
 });
 
+router.delete('/recipes', async (req, res) => {
+  const sid = getSessionId(req, res);
+  const idMeal = req.body.idMeal;
+
+  if (typeof idMeal !== 'string' || !idMeal.trim()) {
+    return res.status(400).json({ error: 'idMeal required' });
+  }
+
+  const doc = await Session.findOneAndUpdate(
+    { sid },
+    { $pull: { recipes: { idMeal } } },
+    { new: true }
+  );
+
+  res.json({ recipes: doc?.recipes ?? [] });
+});
+
 export default router;

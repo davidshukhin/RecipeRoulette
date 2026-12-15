@@ -62,6 +62,23 @@
 .card .heart:hover {
     color: #d8b4fe;
 }
+
+.card-delete-btn {
+    background: transparent;
+    border: 1px solid #484850;
+    border-radius: 8px;
+    color: #f87171;
+    font-size: 13px;
+    padding: 6px 12px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.card-delete-btn:hover {
+    background-color: rgba(248, 113, 113, 0.15);
+    border-color: #f87171;
+}
+
 .card:hover {
     border-color: #c084fc;
 }

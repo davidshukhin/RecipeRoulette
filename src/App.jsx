@@ -77,6 +77,28 @@ function App() {
     }
   }
 
+  async function deleteRecipe(idMeal) {
+    setRecipeBusy(true);
+    setRecipeMessage("");
+
+    try {
+      const response = await fetch("/api/recipes", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idMeal }),
+      });
+      if (!response.ok) {
+        throw new Error("Delete failed.");
+      }
+      const data = await response.json();
+      setRecipes(data.recipes);
+    } catch {
+      setRecipeMessage("Could not remove that recipe. Try again.");
+    } finally {
+      setRecipeBusy(false);
+    }
+  }
+
   async function generateRecipes() {
     setMatches([]);
     if (ingredients.length === 0) {
@@ -203,7 +225,7 @@ function App() {
           Back to Home
         </button>
 
-        <MyRecipes recipes={recipes} onView={viewRecipe} busy={recipeBusy} />
+        <MyRecipes recipes={recipes} onView={viewRecipe} onDelete={deleteRecipe} busy={recipeBusy} />
 
         {recipeMessage && <p role="status">{recipeMessage}</p>}
         {!recipeMessage && recipes.length === 0 && <p>No saved recipes yet!</p>}

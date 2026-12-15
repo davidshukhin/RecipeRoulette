@@ -1,4 +1,4 @@
-function RecipeCard({ recipe, onSave, onView, saved, busy }) {
+function RecipeCard({ recipe, onSave, onView, onDelete, saved, busy }) {
     return (
         <div className="card">
             <img src={recipe.strMealThumb} alt={recipe.strMeal} />
@@ -11,11 +11,16 @@ function RecipeCard({ recipe, onSave, onView, saved, busy }) {
                     {saved ? "Saved" : "Save Recipe"}
                 </button>
             )}
+            {onDelete && (
+                <button type="button" className="card-delete-btn" disabled={busy} onClick={() => onDelete(recipe.idMeal)}>
+                    Remove
+                </button>
+            )}
         </div>
     )
 }
 
-function MyRecipes({ recipes = [], title = "My Recipes", onSave, onView, savedRecipes = [], busy }) {
+function MyRecipes({ recipes = [], title = "My Recipes", onSave, onView, onDelete, savedRecipes = [], busy }) {
     return (
         <div>
             <h2>{title}</h2>
@@ -26,6 +31,7 @@ function MyRecipes({ recipes = [], title = "My Recipes", onSave, onView, savedRe
                         recipe={recipe}
                         onSave={onSave}
                         onView={onView}
+                        onDelete={onDelete}
                         saved={savedRecipes.some((meal) => meal.idMeal === recipe.idMeal)}
                         busy={busy}
                     />
