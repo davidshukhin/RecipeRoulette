@@ -32,37 +32,6 @@
     margin: 12px 0;
 }
 
-.save-recipe {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #c084fc;
-    font-size: 14px;
-    margin-top: auto;
-}
-
-.card .heart {
-    background: transparent;
-    border: none;
-    color: #c084fc;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.card .heart:focus:not(:focus-visible) {
-    outline: none;
-}
-
-.card .heart:hover {
-    color: #d8b4fe;
-}
-
 .card-delete-btn {
     background: transparent;
     border: 1px solid #484850;
